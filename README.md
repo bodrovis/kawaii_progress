@@ -1,5 +1,6 @@
 # KawaiiProgress (˶ᵔ ᵕ ᵔ˶)
 
+![Gem Version](https://img.shields.io/gem/v/kawaii_progress)
 ![CI](https://github.com/bodrovis/kawaii_progress/actions/workflows/ci.yml/badge.svg)
 [![Code Coverage](https://qlty.sh/gh/bodrovis/projects/kawaii_progress/coverage.svg)](https://qlty.sh/gh/bodrovis/projects/kawaii_progress)
 [![Maintainability](https://qlty.sh/gh/bodrovis/projects/kawaii_progress/maintainability.svg)](https://qlty.sh/gh/bodrovis/projects/kawaii_progress)
