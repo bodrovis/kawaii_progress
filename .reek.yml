@@ -1,0 +1,36 @@
+detectors:
+  BooleanParameter:
+    enabled: false
+
+  ControlParameter:
+    exclude:
+      - 'KawaiiProgress::Bar#render'
+
+  FeatureEnvy:
+    exclude:
+      - '/KawaiiProgress::.*#validate_.*!$/'
+      - 'KawaiiProgress::Formatter#format_values'
+
+  LongParameterList:
+    max_params: 5
+    overrides:
+      initialize:
+        max_params: 8
+
+  MissingSafeMethod:
+    enabled: false
+
+  NilCheck:
+    enabled: false
+
+  TooManyInstanceVariables:
+    max_instance_variables: 12
+
+  TooManyStatements:
+    max_statements: 8
+  
+  ManualDispatch:
+    enabled: false
+  
+  UtilityFunction:
+    public_methods_only: true
