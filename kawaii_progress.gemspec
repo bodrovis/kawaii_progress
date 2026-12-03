@@ -35,7 +35,6 @@ Gem::Specification.new do |spec|
     'bug_tracker_uri' => "#{spec.homepage}/issues",
     'documentation_uri' => "#{spec.homepage}/blob/master/README.md",
     'changelog_uri' => "#{spec.homepage}/blob/master/CHANGELOG.md",
-    'source_code_uri' => spec.homepage,
     'homepage_uri' => spec.homepage
   }
 end

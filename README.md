@@ -1,5 +1,9 @@
 # KawaiiProgress (˶ᵔ ᵕ ᵔ˶)
 
+![CI](https://github.com/bodrovis/kawaii_progress/actions/workflows/ci.yml/badge.svg)
+[![Code Coverage](https://qlty.sh/gh/bodrovis/projects/kawaii_progress/coverage.svg)](https://qlty.sh/gh/bodrovis/projects/kawaii_progress)
+[![Maintainability](https://qlty.sh/gh/bodrovis/projects/kawaii_progress/maintainability.svg)](https://qlty.sh/gh/bodrovis/projects/kawaii_progress)
+
 A little Ruby gem for making long-running tasks a little less boring.
 
 KawaiiProgress gives you customizable terminal progress bars, estimated completion times, and thread-safe updates without pulling in a pile of dependencies. Feed some cats, process a million records, or watch your background workers do their thing. At least now you know how far they've got.
