@@ -17,6 +17,8 @@ Feeding cats ♥♥♥♥♥♥♡♡♡♡ 6/10 | ETA 2s
 
 Small gem. Big kawaii energy. ♡
 
+> Find a real usage example in the [nya_pr gem](https://github.com/bodrovis/nya_pr/blob/f937a93e4f99fd280e56fa35a54b9b9caf056882/lib/nya_pr/repository/filter.rb#L48).
+
 ## Features
 
 - Zero third-party runtime dependencies and Ruby 3.4+ support.
