@@ -185,7 +185,7 @@ end
 
 The width is recalculated when the bar is redrawn. If the terminal dimensions are unavailable or output is non-interactive, KawaiiProgress falls back to 30 segments.
 
-Display width is estimated using Unicode grapheme clusters and ignores ANSI styling sequences. Wide characters and emoji may take up more than one terminal column, so automatic sizing is approximate. A very long title or template can still wrap even when the bar itself has no segments. ASCII symbols are the safest option when exact alignment matters.
+Automatic sizing counts wide and fullwidth characters and common emoji sequences as two columns each. It ignores ANSI styling and treats ambiguous characters like `█` as one column. Terminals can differ in how they display emoji and ambiguous characters. Use single-line text without tabs or cursor movement commands. A very long title or template can still wrap even when the bar itself has no segments. ASCII symbols are the safest option when exact alignment matters.
 
 ### Refresh intervals
 
@@ -359,7 +359,7 @@ ruby samples/threads.rb
 | Sample | What it demonstrates |
 | --- | --- |
 | [`basic.rb`](samples/basic.rb) | Manual updates and finalization. |
-| [`custom_format.rb`](samples/custom_format.rb) | ASCII bars, hearts, custom templates, and variable delays. |
+| | [`custom_format.rb`](samples/custom_format.rb) | Custom templates, ASCII bars, hearts, ANSI colors, and wide Unicode characters. |
 | [`auto_width.rb`](samples/auto_width.rb) | Resize your terminal while the task runs. |
 | [`enumerable.rb`](samples/enumerable.rb) | Enumerable integration, `map`, and explicitly sized sources. |
 | [`threads.rb`](samples/threads.rb) | Multiple workers sharing a single bar. |
@@ -381,6 +381,13 @@ bundle exec reek
 ```
 
 If you're reporting a terminal rendering issue, please include your Ruby version, operating system, terminal, and a small reproducible example. Terminal quirks can be surprisingly un-kawaii.
+
+### Updating Unicode width data
+
+The gem ships with a generated table and never downloads data at runtime.
+Run `ruby script/generate_east_asian_width.rb` to rebuild it, or pass a local
+`EastAsianWidth.txt` as the first argument. For a new Unicode release, update
+`VERSION` and `SHA256` in the script and check `UNICODE-LICENSE.txt` before regenerating.
 
 ## License
 

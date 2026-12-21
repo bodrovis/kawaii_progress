@@ -23,6 +23,7 @@ Gem::Specification.new do |spec|
   spec.files = Dir[
     'lib/**/*',
     'LICENSE.md',
+    'UNICODE-LICENSE.txt',
     'README.md'
   ]
 

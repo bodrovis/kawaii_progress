@@ -185,6 +185,14 @@ RSpec.describe KawaiiProgress::Formatter do
         end
       end
 
+      context 'with a wide title and mixed segment widths' do
+        let(:options) { super().merge(filled: '😸', empty: '░', format: '%{title}[%{bar}]') }
+
+        it 'fits the maximum number of segments while reserving one column' do
+          expect(formatter.format(snapshot.with(title: '猫'), columns: 10)).to eq('猫[😸░░░]')
+        end
+      end
+
       context 'with multi-character segments' do
         let(:options) { super().merge(filled: '==', empty: '--', format: '%{bar}') }
 

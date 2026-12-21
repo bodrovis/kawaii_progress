@@ -25,3 +25,29 @@ KawaiiProgress.each(
 ) do
   sleep 0.08
 end
+
+# An automatically sized bar with wide Unicode characters,
+# emoji sequences, and ANSI styling.
+KawaiiProgress.each(
+  1..50,
+  title: "\e[36m猫の餌やり\e[0m 🐾",
+  width: :auto,
+  filled: '😸',
+  empty: '😿',
+  format: '%{title} [%{bar}] %{percentage}%% | ETA %{eta}'
+) do
+  sleep 0.1
+end
+
+# Mix double-width emoji and single-width symbols.
+# The number of segments adjusts as the bar fills up.
+KawaiiProgress.each(
+  1..50,
+  title: '👨‍💻 Writing code',
+  width: :auto,
+  filled: '🚀',
+  empty: '·',
+  format: '%{title} [%{bar}] %{current}/%{total} | %{elapsed}'
+) do
+  sleep 0.1
+end

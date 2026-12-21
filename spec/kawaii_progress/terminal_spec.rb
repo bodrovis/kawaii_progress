@@ -55,6 +55,33 @@ RSpec.describe KawaiiProgress::Terminal do
       ).to eq(1)
     end
 
+    {
+      '100% #*' => 7,
+      'Привет' => 6,
+      '猫' => 2,
+      '日本語' => 6,
+      '한국어' => 6,
+      'ＡＢＣ' => 6,
+      'ｶ' => 1,
+      'カ' => 2,
+      '·' => 1,
+      '😸😿' => 4,
+      '👨‍💻' => 2,
+      '👍🏻' => 2,
+      '🇱🇻' => 2,
+      '❤' => 1,
+      '❤️' => 2,
+      '1️⃣' => 2,
+      "1\u20E3" => 2,
+      "\u200B" => 0,
+      "\u0301" => 0,
+      "\e[31m猫\e[0m!" => 3
+    }.each do |text, width|
+      it "measures #{text.inspect} as #{width} columns" do
+        expect(described_class.display_width(text)).to eq(width)
+      end
+    end
+
     it 'handles empty strings' do
       expect(described_class.display_width('')).to eq(0)
     end
